@@ -1,0 +1,140 @@
+
+/* MOBILE VIEW - Mobile-first design */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f7f5;
+    color: #222222;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #205c40;
+    font-size: 28px;
+}
+
+header p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+figure {
+    margin: 0;
+    padding: 12px;
+    background-color: #ffffff;
+    color: #222222;
+    border: 3px solid #397653;
+    border-radius: 8px;
+    text-align: center;
+    overflow: hidden;
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+figcaption h2 {
+    color: #205c40;
+    font-size: 21px;
+}
+
+figcaption p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+footer {
+    margin-top: 25px;
+    padding: 15px;
+    text-align: center;
+    background-color: #205c40;
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+/* TABLET VIEW - 772px and above */
+
+@media screen and (min-width: 772px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    figure {
+        border-radius: 50%;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    figure img {
+        height: 55%;
+        border-radius: 50%;
+    }
+
+    figure:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* LARGE SCREEN VIEW - 992px and above */
+
+@media screen and (min-width: 992px) {
+    figure:nth-child(3n) {
+        grid-column: 1 / -1;
+    }
+
+    figure {
+        border-radius: 0;
+    }
+
+    figure img {
+        border-radius: 0;
+    }
+}
+
+/* REDUCED MOTION PREFERENCE */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* DARK COLOR SCHEME */
+
+@media (prefers-color-scheme: dark) {
+    figure {
+        background-color: #222222;
+        color: #fff3a6;
+        border-color: #000000;
+    }
+
+    figcaption h2 {
+        color: #fff3a6;
+    }
+}
